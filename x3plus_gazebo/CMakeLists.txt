@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(x3plus_gazebo)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -14,7 +14,10 @@ find_package(std_msgs REQUIRED)
 # find_package(<dependency> REQUIRED)
 
 add_executable(pt_joint_command_bridge src/pt_joint_command_bridge.cpp)
-ament_target_dependencies(pt_joint_command_bridge rclcpp std_msgs)
+target_link_libraries(pt_joint_command_bridge PRIVATE
+  rclcpp::rclcpp
+  ${std_msgs_TARGETS}
+)
 
 install(
   TARGETS pt_joint_command_bridge
